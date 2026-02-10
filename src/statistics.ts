@@ -14,7 +14,7 @@ function count<T>(
 
 export function createCountPaymentType(data: TransacaoData[]) {
   const container = document.querySelector("#pagamento");
-  const payments: TransacaoPagamento[] = ["Boleto", "Cartão de Crédito"];
+  const payments: TransacaoPagamento[] = ["Cartão de Crédito", "Boleto"];
 
   if (container) {
     payments.forEach((item) => {
