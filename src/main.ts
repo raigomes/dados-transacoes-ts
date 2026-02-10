@@ -1,7 +1,11 @@
 import fetchData from "./fetchData";
 import normalize from "./normalize";
 import createDataTable from "./datatable";
-import { createCountPaymentType, createTotalEarnings } from "./statistics";
+import {
+  createCountPaymentType,
+  createCountStatus,
+  createTotalEarnings,
+} from "./statistics";
 
 async function handleData() {
   const data = await fetchData<ApiData[]>(
@@ -13,6 +17,7 @@ async function handleData() {
     createDataTable(normalizeData);
     createTotalEarnings(normalizeData);
     createCountPaymentType(normalizeData);
+    createCountStatus(normalizeData);
   }
 }
 

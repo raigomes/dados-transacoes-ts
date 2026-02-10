@@ -1,8 +1,14 @@
 import { convertNumberToCash } from "./currency";
 
-function countPayment(key: TransacaoPagamento, data: TransacaoData[]) {
+let status = typeof TransacaoStatus;
+
+function count<T>(
+  property: keyof TransacaoData,
+  key: T,
+  data: TransacaoData[],
+) {
   const total = data.reduce((acc, item) => {
-    return item.pagamento === key ? acc + 1 : acc;
+    return item[property] === key ? acc + 1 : acc;
   }, 0);
 
   return `<p>${key}: ${total}</p>`;
@@ -10,21 +16,39 @@ function countPayment(key: TransacaoPagamento, data: TransacaoData[]) {
 
 export function createCountPaymentType(data: TransacaoData[]) {
   const container = document.querySelector("#pagamento");
+  const payments: TransacaoPagamento[] = ["Boleto", "Cartão de Crédito"];
 
   if (container) {
-    container.innerHTML += countPayment("Cartão de Crédito", data);
-    container.innerHTML += countPayment("Boleto", data);
+    payments.forEach((item) => {
+      container.innerHTML += count<TransacaoPagamento>("pagamento", item, data);
+    });
+  }
+}
+
+export function createCountStatus(data: TransacaoData[]) {
+  const container = document.querySelector("#status");
+  const status: TransacaoStatus[] = [
+    "Paga",
+    "Recusada pela operadora de cartão",
+    "Aguardando pagamento",
+    "Estornada",
+  ];
+
+  if (container) {
+    status.forEach((item) => {
+      container.innerHTML += count<TransacaoStatus>("status", item, data);
+    });
   }
 }
 
 export function createTotalEarnings(data: TransacaoData[]) {
-  const totalSpan = document.querySelector("#total span");
+  const container = document.querySelector("#total span");
   const total = data.reduce((acc, item) => {
     console.log(item.moeda);
     return acc + item.moeda;
   }, 0);
 
-  if (totalSpan instanceof HTMLElement) {
-    totalSpan.innerHTML = convertNumberToCash(total);
+  if (container instanceof HTMLElement) {
+    container.innerHTML = convertNumberToCash(total);
   }
 }
