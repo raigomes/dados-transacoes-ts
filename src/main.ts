@@ -1,3 +1,4 @@
+import { createDataTable } from "./datatable";
 import fetchData from "./fetchData";
 import normalize from "./normalize";
 
@@ -7,7 +8,8 @@ async function handleData() {
   );
 
   if (data) {
-    data.map((item) => console.log(normalize(item)));
+    const normalizeData = data.map((item) => normalize(item));
+    createDataTable(normalizeData);
   }
 }
 

@@ -1,5 +1,5 @@
-import convertCashToNumber from "./currency";
 import convertStringToDate from "./date";
+import { convertCashToNumber } from "./currency";
 
 declare global {
   type TransacaoPagamento = "Cartão de Crédito" | "Boleto";
