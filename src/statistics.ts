@@ -41,10 +41,7 @@ export function createCountStatus(data: TransacaoData[]) {
 
 export function createTotalEarnings(data: TransacaoData[]) {
   const container = document.querySelector("#total span");
-  const total = data.reduce((acc, item) => {
-    console.log(item.moeda);
-    return acc + item.moeda;
-  }, 0);
+  const total = data.reduce((acc, item) => acc + item.moeda, 0);
 
   if (container instanceof HTMLElement) {
     container.innerHTML = convertNumberToCash(total);

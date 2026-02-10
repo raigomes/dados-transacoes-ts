@@ -1,4 +1,4 @@
-import convertStringToDate from "./date";
+import { convertStringToDate } from "./date";
 import { convertCashToNumber } from "./currency";
 
 declare global {

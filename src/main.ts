@@ -6,6 +6,7 @@ import {
   createCountStatus,
   createTotalEarnings,
 } from "./statistics";
+import { dayWithMoreSales } from "./date";
 
 async function handleData() {
   const data = await fetchData<ApiData[]>(
@@ -18,6 +19,7 @@ async function handleData() {
     createTotalEarnings(normalizeData);
     createCountPaymentType(normalizeData);
     createCountStatus(normalizeData);
+    dayWithMoreSales(normalizeData);
   }
 }
 
