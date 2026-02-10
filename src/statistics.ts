@@ -1,7 +1,5 @@
 import { convertNumberToCash } from "./currency";
 
-let status = typeof TransacaoStatus;
-
 function count<T>(
   property: keyof TransacaoData,
   key: T,
