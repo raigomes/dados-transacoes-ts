@@ -11,7 +11,7 @@ function addRow(item: TransacaoData) {
           `;
 }
 
-export function createDataTable(data: TransacaoData[]) {
+export default function createDataTable(data: TransacaoData[]) {
   const table = document.querySelector("#transacoes tbody");
 
   if (table instanceof HTMLElement) {
