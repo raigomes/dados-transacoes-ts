@@ -2,15 +2,15 @@ export function convertCashToNumber(value: string) {
   if (value === "-") {
     return 0;
   } else {
-    return Number(value.replace(".", "").replace(",", "."));
+    return Number(value.replaceAll(".", "").replace(",", "."));
   }
 }
 
 export function convertNumberToCash(value: number) {
-  const options = {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
+  const options: Intl.NumberFormatOptions = {
+    style: "currency",
+    currency: "BRL",
   };
 
-  return `R$ ${value ? new Intl.NumberFormat("de-DE", options).format(value) : "-"}`;
+  return `${value ? value.toLocaleString("pt-BR", options) : "R$ -"}`;
 }
