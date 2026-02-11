@@ -9,7 +9,7 @@ function count<T>(
     return item[property] === key ? acc + 1 : acc;
   }, 0);
 
-  return `<p>${key}: ${total}</p>`;
+  return [key, total];
 }
 
 export function createCountPaymentType(data: TransacaoData[]) {
@@ -18,7 +18,8 @@ export function createCountPaymentType(data: TransacaoData[]) {
 
   if (container) {
     payments.forEach((item) => {
-      container.innerHTML += count<TransacaoPagamento>("pagamento", item, data);
+      const [key, total] = count<TransacaoPagamento>("pagamento", item, data);
+      container.innerHTML += `<p>${key}: ${total}</p>`;
     });
   }
 }
@@ -34,7 +35,8 @@ export function createCountStatus(data: TransacaoData[]) {
 
   if (container) {
     status.forEach((item) => {
-      container.innerHTML += count<TransacaoStatus>("status", item, data);
+      const [key, total] = count<TransacaoStatus>("status", item, data);
+      container.innerHTML += `<p>${key}: ${total}</p>`;
     });
   }
 }
